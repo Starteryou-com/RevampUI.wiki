@@ -19,5 +19,5 @@ If you found Certbot useful, please consider supporting their work:
 
 - [Donate to ISRG / Let's Encrypt](https://letsencrypt.org/donate)
 - [Donate to EFF](https://eff.org/donate-le)
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/2db6c059-9dde-4940-9a00-a39c73dcacef">
 
-<img width="496" alt="image" src="https://github.com/user-attachments/assets/a42daa32-3b34-4409-bfae-8add1283a53a">
