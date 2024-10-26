@@ -16,13 +16,11 @@ This guide explains how to configure DNS settings on Hostinger to verify your do
 2. Navigate to **DNS Zone Editor** for the domain you want to verify with Amazon SES.
 
 ### Step 2: Add Amazon SES TXT Record for Domain Verification
-Amazon SES requires a TXT record to verify ownership of your domain.
-
 1. In Hostinger’s DNS management:
    - **Type**: TXT
-   - **Name**: Try entering `_amazonses` only (without `.starteryou.com`), as Hostinger may auto-append your domain name.
+   - **Name**: `_amazonses` (only this part; Hostinger may auto-append `.starteryou.com`).
    - **TTL**: 300
-   - **Value**: Paste the verification token provided by Amazon SES (e.g., `"60Ec1oIBN73LWMgg2HPx1+MO1LCOBdwOhEDgKcSdtOc="`).
+   - **Value**: `"60Ec1oIBN73LWMgg2HPx1+MO1LCOBdwOhEDgKcSdtOc="`
 
 2. **Save** the record.
 
@@ -31,7 +29,7 @@ Amazon SES requires a TXT record to verify ownership of your domain.
 ### Step 3: Add Amazon SES MX Record for Email Routing
 1. In Hostinger’s DNS management:
    - **Type**: MX
-   - **Name**: `starteryou.com` (your main domain)
+   - **Name**: `starteryou.com`
    - **TTL**: 300
    - **Priority**: 10
    - **Value**: `inbound-smtp.us-east-1.amazonaws.com.`
@@ -39,15 +37,27 @@ Amazon SES requires a TXT record to verify ownership of your domain.
 2. **Save** the record.
 
 ### Step 4: Add CNAME Records for DKIM Authentication
-Amazon SES provides three DKIM CNAME records. Add each of these in Hostinger as follows:
+Add the following three DKIM CNAME records provided by Amazon SES:
 
-#### Example DKIM CNAME Record:
+1. **DKIM Record 1**:
    - **Type**: CNAME
-   - **Name**: Use only the prefix before `.starteryou.com` (e.g., `ma7wrklntetmj7wusmavvgmqp36awojj._domainkey`).
+   - **Name**: `ma7wrklntetmj7wusmavvgmqp36awojj._domainkey`
    - **TTL**: 300
-   - **Value**: The full DKIM CNAME target provided by Amazon SES (e.g., `ma7wrklntetmj7wusmavvgmqp36awojj.dkim.amazonses.com`).
+   - **Value**: `ma7wrklntetmj7wusmavvgmqp36awojj.dkim.amazonses.com`
 
-> **Note**: If Hostinger does not accept a specific DKIM record, contact support for assistance in adding it. Alternatively, try using another DNS provider if this limitation persists.
+2. **DKIM Record 2**:
+   - **Type**: CNAME
+   - **Name**: `du36jnxecj544rjjhbkpmoquubq3gs7p._domainkey`
+   - **TTL**: 300
+   - **Value**: `du36jnxecj544rjjhbkpmoquubq3gs7p.dkim.amazonses.com`
+
+3. **DKIM Record 3**:
+   - **Type**: CNAME
+   - **Name**: `wtjvy2bndytyueusohwvpqgg3jmsdabi._domainkey` (try variations if it fails)
+   - **TTL**: 300
+   - **Value**: `wtjvy2bndytyueusohwvpqgg3jmsdabi.dkim.amazonses.com`
+
+> **Note**: If any DKIM record is not being accepted, contact Hostinger support for assistance in adding it. Alternatively, try using another DNS provider if this limitation persists.
 
 ### Step 5: Add CNAME Record for Autodiscover (Optional)
 If your email clients need autodiscover functionality, add this CNAME record:
@@ -68,7 +78,3 @@ If your email clients need autodiscover functionality, add this CNAME record:
 ### Troubleshooting
 - **Name Formatting Issues**: If Hostinger modifies `_amazonses.starteryou.com` to `starteryou.com._amazonses`, contact their support.
 - **Record Not Accepted**: If any DKIM or TXT records are not being accepted, Hostinger support may need to add these records manually.
-
---- 
-
-By following this guide, your domain should be successfully verified with Amazon SES, enabling both domain ownership verification and DKIM for email authentication. If issues persist, consider using an external DNS provider, such as Cloudflare, which offers flexibility for complex DNS configurations. 
